@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="content-card">
+    <div class="detail-heading">
+        <div>
+            <h2>AI Reply Assistant</h2>
+            <p>Generate, review and approve customer support replies.</p>
+        </div>
+        <span class="status-badge">Ticket #{{ ticket_id or "Not selected" }}</span>
+    </div>
+
+    <div id="replyMessage" class="message-area"></div>
+
+    {% if ticket_id %}
+    <div class="reply-ticket-info">
+        <h3 id="replyTicketSubject">Loading ticket...</h3>
+        <p id="replyTicketBody"></p>
+    </div>
+
+    <div class="reply-editor">
+        <label for="replyDraft">Customer Reply Draft</label>
+        <textarea
+            id="replyDraft"
+            rows="12"
+            placeholder="Generate an AI reply or write your response here..."
+        ></textarea>
+    </div>
+
+    <div class="reply-actions">
+        <button
+            type="button"
+            class="primary-button"
+            onclick="generateReplyDraft()"
+        >
+            Generate AI Draft
+        </button>
+
+        <button
+            type="button"
+            class="secondary-button"
+            onclick="saveReplyDraft()"
+        >
+            Save Changes
+        </button>
+
+        <button
+            type="button"
+            class="approve-button"
+            onclick="approveReplyDraft()"
+        >
+            Approve Response
+        </button>
+    </div>
+
+    <div class="reply-citations">
+        <h3>Knowledge Article References</h3>
+        <div id="replyCitations">
+            <p>References will appear after generating a draft.</p>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3>No ticket selected</h3>
+        <p>Open a ticket first to generate its customer reply.</p>
+        <a href="/tickets" class="primary-button">View Tickets</a>
+    </div>
+    {% endif %}
+</section>
+
+{% if ticket_id %}
+<script>
+    window.replyTicketId = Number("{{ ticket_id }}");
+
+    document.addEventListener("DOMContentLoaded", () => {
+        if (typeof window.initReplyAssistant === "function") {
+            window.initReplyAssistant();
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

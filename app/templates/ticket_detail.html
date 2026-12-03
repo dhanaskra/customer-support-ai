@@ -1,0 +1,95 @@
+
+{% extends "base.html" %}
+
+{% block title %}Ticket Details | Customer Support AI{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <p class="eyebrow">SUPPORT OPERATIONS</p>
+        <h1>Ticket Details</h1>
+        <p>Review the customer request and AI classification.</p>
+    </div>
+    <a href="/tickets" class="secondary-button">← Back to tickets</a>
+</header>
+
+<div id="detailMessage" class="message-area"></div>
+
+<section class="detail-card">
+    <div class="detail-heading">
+        <div>
+            <span class="eyebrow">TICKET #{{ ticket_id }}</span>
+            <h2 id="ticketSubject">Loading ticket...</h2>
+        </div>
+        <span id="ticketStatusBadge" class="status-badge">Loading</span>
+    </div>
+
+    <div class="detail-grid">
+        <div>
+            <label>Intent</label>
+            <p id="ticketIntent">—</p>
+        </div>
+        <div>
+            <label>Urgency</label>
+            <p id="ticketUrgency">—</p>
+        </div>
+        <div>
+            <label>Sentiment</label>
+            <p id="ticketSentiment">—</p>
+        </div>
+        <div>
+            <label>Order ID</label>
+            <p id="ticketOrder">—</p>
+        </div>
+        <div>
+            <label>Customer ID</label>
+            <p id="ticketCustomer">—</p>
+        </div>
+        <div>
+            <label>Assigned agent</label>
+            <p id="ticketAgent">Unassigned</p>
+        </div>
+    </div>
+
+    <div class="ticket-body">
+        <h3>Customer message</h3>
+        <p id="ticketBody">Loading...</p>
+    </div>
+
+    <div class="classification-section">
+        <h3>AI Classification</h3>
+        <p id="classificationReason">No classification available yet.</p>
+
+        {% if current_user.role in ["support_agent", "support_lead"] %}
+        <button class="primary-button" onclick="classifyTicket()">
+            Run AI Classification
+        </button>
+        {% endif %}
+    </div>
+
+    {% if current_user.role in ["support_agent", "support_lead"] %}
+    <div class="reply-section">
+        <h3>AI Reply Assistant</h3>
+        <p>Generate a response draft using relevant knowledge articles.</p>
+        <a
+            href="/staff?ticket_id={{ ticket_id }}"
+            class="primary-button"
+        >
+            Open Reply Assistant
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+<script>
+    const currentTicketId = Number("{{ ticket_id }}");
+
+    document.addEventListener("DOMContentLoaded", () => {
+        if (typeof window.loadTicketDetails === "function") {
+            window.loadTicketDetails();
+        } else {
+            console.error("loadTicketDetails function is not available.");
+        }
+    });
+</script>
+{% endblock %}

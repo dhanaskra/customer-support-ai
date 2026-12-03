@@ -1,0 +1,66 @@
+
+# ==========================================
+# FastAPI Backend
+# ==========================================
+fastapi
+uvicorn[standard]
+python-multipart
+
+# ==========================================
+# Data Validation and Configuration
+# ==========================================
+pydantic
+pydantic-settings
+email-validator
+
+# ==========================================
+# Database - PostgreSQL + pgvector
+# ==========================================
+sqlalchemy
+psycopg[binary]
+pgvector
+alembic
+
+# ==========================================
+# LLM Integration
+# ==========================================
+openai
+tenacity
+
+# ==========================================
+# HTTP Client - External APIs and n8n
+# ==========================================
+httpx
+
+# ==========================================
+# Authentication and Security
+# ==========================================
+PyJWT[crypto]
+pwdlib[argon2]
+
+# ==========================================
+# Logging
+# ==========================================
+structlog
+
+# ==========================================
+# Testing
+# ==========================================
+pytest
+pytest-asyncio
+pytest-cov
+
+# ==========================================
+# Code Quality
+# ==========================================
+ruff
+
+# ==========================================
+# Environment and Utilities
+# ==========================================
+python-dotenv
+orjson
+
+python-frontmatter
+tiktoken
+Jinja2==3.1.6

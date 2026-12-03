@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="content-card assistant-page">
+    <div class="detail-heading">
+        <div>
+            <h2>AI Customer Support Assistant</h2>
+            <p>Ask questions about orders, refunds, shipping and more.</p>
+        </div>
+        <span class="status-badge">AI Support</span>
+    </div>
+
+    <div id="chatMessages" class="chat-messages">
+        <div class="chat-bubble assistant-bubble">
+            Hello! How can I help you today? You can ask about your order,
+            refund eligibility or our support policies.
+        </div>
+    </div>
+
+    <div id="assistantMessage" class="message-area"></div>
+
+    <form id="assistantForm" class="chat-form">
+        <textarea
+            id="customerMessage"
+            rows="2"
+            minlength="3"
+            maxlength="5000"
+            placeholder="Type your question here..."
+            required
+        ></textarea>
+
+        <button id="sendMessageButton" type="submit"
+                class="primary-button">
+            Send
+        </button>
+    </form>
+
+    <div id="assistantReferences" class="reply-citations">
+        <h3>Knowledge Article References</h3>
+        <p>References will appear when a knowledge-based answer is returned.</p>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        if (typeof window.initCustomerAssistant === "function") {
+            window.initCustomerAssistant();
+        }
+    });
+</script>
+{% endblock %}

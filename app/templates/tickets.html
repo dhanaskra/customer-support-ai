@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tickets | Customer Support AI{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <p class="eyebrow">SUPPORT OPERATIONS</p>
+        <h1>Tickets</h1>
+        <p>View and manage customer support requests.</p>
+    </div>
+    <button class="primary-button" onclick="loadTickets()">
+        Refresh tickets
+    </button>
+</header>
+
+<section class="filter-panel">
+    <label for="ticketStatus">Filter by status</label>
+    <select id="ticketStatus" onchange="loadTickets()">
+        <option value="">All statuses</option>
+        <option value="new">New</option>
+        <option value="open">Open</option>
+        <option value="pending">Pending</option>
+        <option value="resolved">Resolved</option>
+        <option value="closed">Closed</option>
+    </select>
+</section>
+
+<div id="ticketMessage" class="message-area"></div>
+
+<section class="table-card">
+    <div class="table-heading">
+        <h2>Support tickets</h2>
+        <span id="ticketCount">Loading...</span>
+    </div>
+
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Ticket</th>
+                    <th>Subject</th>
+                    <th>Intent</th>
+                    <th>Urgency</th>
+                    <th>Sentiment</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="ticketTableBody">
+                <tr>
+                    <td colspan="7">Loading tickets...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", loadTickets);
+</script>
+{% endblock %}

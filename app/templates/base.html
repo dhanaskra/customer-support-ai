@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Customer Support AI{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        {% if current_user is defined %}
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                <div>
+                    <h2>Support AI</h2>
+                    <small>Intelligent Support Platform</small>
+                </div>
+            </div>
+
+            <nav>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/tickets">Tickets</a>
+                <a href="/assistant">AI Assistant</a>
+
+                {% if current_user.role in ["support_agent", "support_lead"] %}
+                <a href="/staff">Agent Workspace</a>
+                {% endif %}
+
+                <a href="/orders">Orders</a>
+                <a href="/refunds">Refunds</a>
+            </nav>
+
+            <div class="sidebar-user">
+                <strong>{{ current_user.full_name }}</strong>
+                <small>{{ current_user.role.replace("_", " ")|title }}</small>
+
+                <form action="/logout" method="post">
+                    <button class="logout-button" type="submit">
+                        Sign out
+                    </button>
+                </form>
+            </div>
+        </aside>
+        {% endif %}
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
